@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3880ff">
+    <meta name="description" content="App de Confirmaciones Seguras">
+    <title>Confirmaciones Seguras</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Confirmaciones Seguras</h1>
+            <p class="subtitle">Sistema de Alertas y Confirmaciones</p>
+        </header>
+
+        <main class="content">
+            <div class="card">
+                <h2>Acciones Críticas</h2>
+                <p>Prueba las diferentes opciones de confirmación segura</p>
+
+                <div class="button-group">
+                    <button class="btn btn-danger" onclick="showDeleteAccountAlert()">
+                        <span class="icon">🗑️</span>
+                        Borrar Cuenta
+                    </button>
+
+                    <button class="btn btn-warning" onclick="showChangePasswordAlert()">
+                        <span class="icon">🔑</span>
+                        Cambiar Contraseña
+                    </button>
+
+                    <button class="btn btn-primary" onclick="showActionSheet()">
+                        <span class="icon">⚙️</span>
+                        Opciones de Cuenta
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="showTransferAlert()">
+                        <span class="icon">💰</span>
+                        Transferir Fondos
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Estado del Sistema</h3>
+                <div id="statusLog" class="status-log">
+                    <p class="log-empty">No hay acciones registradas aún...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert Modal Container -->
+    <div id="alertOverlay" class="overlay">
+        <div class="alert-container">
+            <div class="alert-header">
+                <h3 id="alertTitle"></h3>
+            </div>
+            <div class="alert-body">
+                <p id="alertMessage"></p>
+                <div id="alertInputs"></div>
+            </div>
+            <div class="alert-buttons">
+                <button class="alert-btn alert-btn-cancel" onclick="closeAlert()">Cancelar</button>
+                <button class="alert-btn alert-btn-confirm" id="confirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Sheet Container -->
+    <div id="actionSheetOverlay" class="overlay">
+        <div class="action-sheet">
+            <div class="action-sheet-header">
+                <h3 id="actionSheetTitle"></h3>
+            </div>
+            <div id="actionSheetButtons" class="action-sheet-buttons"></div>
+            <button class="action-sheet-cancel" onclick="closeActionSheet()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.log('Error al registrar Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>
